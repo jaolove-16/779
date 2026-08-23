@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAOLOVE.STUDIO16</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fcf4e4;
+            --header-bg: #b92b1b;
+            --card-olive: #c4ca62;
+            --card-red: #b92b1b;
+            --text-dark: #4a3b32;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* Header Bar */
+        .header {
+            background-color: var(--header-bg);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .header-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-style: italic;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-circle {
+            width: 32px;
+            height: 32px;
+            background-color: var(--card-olive);
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .header-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .mode-btn {
+            background-color: white;
+            color: var(--text-dark);
+            border: none;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Polaroid Section */
+        .polaroid-card {
+            background: white;
+            margin: 25px 20px 15px 20px;
+            padding: 15px 15px 20px 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-radius: 4px;
+        }
+
+        .photo-frame {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background-color: var(--card-olive);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .polaroid-caption {
+            text-align: right;
+            margin-top: 10px;
+            color: #552718;
+        }
+
+        .handle-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .date-text {
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Announcement Banner */
+        .announcement-box {
+            margin: 0 20px 20px 20px;
+            border: 2px dashed #b92b1b;
+            border-radius: 15px;
+            padding: 12px 15px;
+            position: relative;
+            background-color: rgba(255,255,255,0.4);
+        }
+
+        .announcement-badge {
+            background-color: #5b82a6;
+            color: white;
+            display: inline-block;
+            padding: 4px 15px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .plus-icon {
+            position: absolute;
+            right: 15px;
+            top: 12px;
+            background-color: #c4ca62;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .announcement-text {
+            color: #552718;
+            font-size: 0.82rem;
+            line-height: 1.4;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* Review Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 0 20px;
+        }
+
+        .stat-card {
+            border-radius: 15px;
+            padding: 12px;
+            text-align: center;
+            color: white;
+        }
+
+        .stat-card.olive {
+            background-color: var(--card-olive);
+            color: #552718;
+        }
+
+        .stat-card.red {
+            background-color: var(--card-red);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            font-style: italic;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Admin Controls */
+        .admin-panel {
+            display: none;
+            background: #fff;
+            margin: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid var(--header-bg);
+        }
+
+        .admin-panel h3 {
+            margin-bottom: 10px;
+            color: var(--header-bg);
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            margin-bottom: 3px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 6px 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 0.85rem;
+        }
+
+        .save-btn {
+            background-color: var(--header-bg);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+        }
+        
+        .save-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="header-title">
+            <div class="header-circle">
+                <img id="display-header-icon" src="" alt="" style="display: none;">
+            </div>
+            <span id="display-shop-title">JAOLOVE.STUDIO16</span>
+        </div>
+        <button class="mode-btn" id="mode-btn" onclick="toggleMode()">Guest</button>
+    </div>
+
+    <div class="polaroid-card">
+        <div class="photo-frame">
+            <img id="display-image" src="" alt="" style="display: none;">
+        </div>
+        <div class="polaroid-caption">
+            <div class="handle-text" id="display-handle">@jaoriche</div>
+            <div class="date-text" id="display-date">16/02/2000</div>
+        </div>
+    </div>
+
+    <div class="announcement-box">
+        <span class="announcement-badge">สำคัญโปรดอ่าน!!</span>
+        <div class="plus-icon">+</div>
+        <div class="announcement-text" id="display-announcement">
+            กำลังโหลดข้อมูล...
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card olive">
+            <div class="stat-number" id="display-reviews">0</div>
+            <div class="stat-label">จำนวนรีวิวรวม</div>
+        </div>
+        <div class="stat-card red">
+            <div class="stat-number" id="display-rating">0</div>
+            <div class="stat-label">เฉลี่ยคะแนนดาว</div>
+        </div>
+    </div>
+
+    <div class="admin-panel" id="admin-panel">
+        <h3>⚙️ ระบบจัดการหลังบ้าน (Admin)</h3>
+        <div class="form-group">
+            <label>ชื่อร้าน (Header)</label>
+            <input type="text" id="input-shop-title" value="JAOLOVE.STUDIO16">
+        </div>
+        <div class="form-group">
+            <label>ลิงก์รูปในวงกลมสีเขียว (Header Circle Image)</label>
+            <input type="text" id="input-header-icon" placeholder="วางลิงก์รูปวงกลมที่นี่">
+        </div>
+        <div class="form-group">
+            <label>ลิงก์รูปภาพใหญ่ (Polaroid Image)</label>
+            <input type="text" id="input-image-url" placeholder="วางลิงก์รูปภาพที่นี่">
+        </div>
+        <div class="form-group">
+            <label>ชื่อแฮนเดิล (@...)</label>
+            <input type="text" id="input-handle" value="@jaoriche">
+        </div>
+        <div class="form-group">
+            <label>วันที่</label>
+            <input type="text" id="input-date" value="16/02/2000">
+        </div>
+        <div class="form-group">
+            <label>ข้อความประกาศ</label>
+            <textarea id="input-announcement" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+            <label>จำนวนรีวิวรวม</label>
+            <input type="number" id="input-reviews" value="0">
+        </div>
+        <div class="form-group">
+            <label>เฉลี่ยคะแนนดาว</label>
+            <input type="text" id="input-rating" value="0">
+        </div>
+        <button class="save-btn" id="save-btn" onclick="saveData()">บันทึกการเปลี่ยนแปลง</button>
+    </div>
+</div>
+
+<script>
+    let currentMode = 'Guest';
+    const PASSCODE = '160243';
+    const FIREBASE_URL = 'https://test-kiki16-default-rtdb.firebaseio.com/templateData.json';
+
+    // ฟังก์ชันแปลงลิงก์ Google Drive ให้อ่านได้บนเว็บ
+    function convertDriveLink(url) {
+        if (url && url.includes('drive.google.com')) {
+            const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+            if (match && match[1]) {
+                return `https://lh3.googleusercontent.com/d/${match[1]}`;
+            }
+        }
+        return url || '';
+    }
+
+    // โหลดข้อมูลจาก Firebase Realtime Database
+    async function loadData() {
+        try {
+            const response = await fetch(FIREBASE_URL);
+            const data = await response.json();
+
+            if (data) {
+                // อัปเดตข้อความบนหน้าเว็บ
+                document.getElementById('display-shop-title').innerText = data.shopTitle || 'JAOLOVE.STUDIO16';
+                document.getElementById('display-handle').innerText = data.handle || '@jaoriche';
+                document.getElementById('display-date').innerText = data.date || '16/02/2000';
+                document.getElementById('display-announcement').innerText = data.announcement || '';
+                document.getElementById('display-reviews').innerText = data.reviews || '0';
+                document.getElementById('display-rating').innerText = data.rating || '0';
+
+                // แสดงผลรูปวงกลมบน Header
+                const headerIconEl = document.getElementById('display-header-icon');
+                if (data.headerIconUrl && data.headerIconUrl.trim() !== '') {
+                    headerIconEl.src = data.headerIconUrl;
+                    headerIconEl.style.display = 'block';
+                } else {
+                    headerIconEl.style.display = 'none';
+                }
+
+                // แสดงผลรูปภาพ Polaroid
+                const imgElement = document.getElementById('display-image');
+                if (data.imageUrl && data.imageUrl.trim() !== '') {
+                    imgElement.src = data.imageUrl;
+                    imgElement.style.display = 'block';
+                } else {
+                    imgElement.style.display = 'none';
+                }
+
+                // อัปเดตค่าเดิมใส่ใน Input โหมด Admin
+                document.getElementById('input-shop-title').value = data.shopTitle || '';
+                document.getElementById('input-header-icon').value = data.rawHeaderIconUrl || data.headerIconUrl || '';
+                document.getElementById('input-image-url').value = data.rawImageUrl || data.imageUrl || '';
+                document.getElementById('input-handle').value = data.handle || '';
+                document.getElementById('input-date').value = data.date || '';
+                document.getElementById('input-announcement').value = data.announcement || '';
+                document.getElementById('input-reviews').value = data.reviews || '0';
+                document.getElementById('input-rating').value = data.rating || '0';
+            }
+        } catch (error) {
+            console.error('Error loading data:', error);
+        }
+    }
+
+    // สลับโหมด Guest / Admin
+    function toggleMode() {
+        if (currentMode === 'Guest') {
+            const password = prompt("กรุณากรอกรหัสผ่านเพื่อเข้าสู่ระบบ Admin:");
+            if (password === PASSCODE) {
+                currentMode = 'Admin';
+                document.getElementById('mode-btn').innerText = 'Admin';
+                document.getElementById('admin-panel').style.display = 'block';
+                alert("เข้าสู่ระบบ Admin สำเร็จ");
+            } else if (password !== null) {
+                alert("รหัสผ่านไม่ถูกต้อง!");
+            }
+        } else {
+            currentMode = 'Guest';
+            document.getElementById('mode-btn').innerText = 'Guest';
+            document.getElementById('admin-panel').style.display = 'none';
+        }
+    }
+
+    // บันทึกข้อมูลไปยัง Firebase Realtime Database
+    async function saveData() {
+        const saveBtn = document.getElementById('save-btn');
+        saveBtn.disabled = true;
+        saveBtn.innerText = 'กำลังบันทึก...';
+
+        const rawHeaderIconUrl = document.getElementById('input-header-icon').value;
+        const convertedHeaderIconUrl = convertDriveLink(rawHeaderIconUrl);
+
+        const rawImageUrl = document.getElementById('input-image-url').value;
+        const convertedImageUrl = convertDriveLink(rawImageUrl);
+
+        const payload = {
+            shopTitle: document.getElementById('input-shop-title').value,
+            headerIconUrl: convertedHeaderIconUrl,
+            rawHeaderIconUrl: rawHeaderIconUrl,
+            imageUrl: convertedImageUrl,
+            rawImageUrl: rawImageUrl,
+            handle: document.getElementById('input-handle').value,
+            date: document.getElementById('input-date').value,
+            announcement: document.getElementById('input-announcement').value,
+            reviews: document.getElementById('input-reviews').value,
+            rating: document.getElementById('input-rating').value
+        };
+
+        try {
+            const response = await fetch(FIREBASE_URL, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            if (response.ok) {
+                alert('บันทึกข้อมูลลงระบบเรียบร้อยแล้ว!');
+                loadData(); // โหลดข้อมูลใหม่เพื่อแสดงผลล่าสุด
+            } else {
+                alert('เกิดข้อผิดพลาดในการบันทึกข้อมูล (โปรดตรวจสอบการตั้งค่า Rules ใน Firebase)');
+            }
+        } catch (error) {
+            console.error('Error saving data:', error);
+            alert('ไม่สามารถเชื่อมต่อกับ Firebase ได้');
+        } finally {
+            saveBtn.disabled = false;
+            saveBtn.innerText = 'บันทึกการเปลี่ยนแปลง';
+        }
+    }
+
+    // เรียกดึงข้อมูลเมื่อโหลดหน้าเว็บ
+    window.onload = loadData;
+</script>
+
+</body>
+                        </html>
+                        
